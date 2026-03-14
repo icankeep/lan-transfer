@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>LAN Transfer</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/mobile.css">
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="header">
+  <span class="header-logo">⚡ LAN Transfer</span>
+  <span class="header-info" id="header-url">Loading…</span>
+  <span id="ws-status" title="Connecting…"></span>
+  <button class="header-qr-btn" id="qr-btn">QR Code</button>
+</header>
+
+<!-- ── Tabs ── -->
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="tab-files">Files</button>
+  <button class="tab-btn" data-tab="tab-text">Text</button>
+</nav>
+
+<!-- ── Files Tab ── -->
+<main id="tab-files" class="tab-panel active">
+  <div class="drop-zone" id="drop-zone">
+    <div class="drop-zone-icon">📤</div>
+    <div class="drop-zone-text"><strong>Drop files here</strong> or click to browse</div>
+    <div class="drop-zone-text" style="margin-top:0.25rem;font-size:0.8rem;">You can also paste screenshots with Ctrl+V / Cmd+V</div>
+    <input type="file" id="file-input" multiple style="display:none">
+  </div>
+
+  <div class="progress-list" id="progress-list"></div>
+
+  <div class="sort-row">
+    <span class="sort-label">Sort by:</span>
+    <select class="sort-select" id="sort-select">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+      <option value="name">Name</option>
+      <option value="size">Size (largest)</option>
+    </select>
+  </div>
+
+  <div class="file-grid" id="file-grid">
+    <div class="empty-state" style="grid-column:1/-1">
+      <div class="empty-state-icon">📂</div>
+      <p>Loading files…</p>
+    </div>
+  </div>
+</main>
+
+<!-- ── Text Tab ── -->
+<main id="tab-text" class="tab-panel">
+  <div class="text-form">
+    <textarea
+      class="text-textarea"
+      id="text-input"
+      placeholder="Paste or type text to share… (Ctrl+Enter to send)"
+      rows="4"
+    ></textarea>
+    <div>
+      <button class="btn btn-primary" id="share-btn">Share Text</button>
+    </div>
+  </div>
+  <div class="text-list" id="text-list">
+    <div class="empty-state">
+      <div class="empty-state-icon">📋</div>
+      <p>Loading snippets…</p>
+    </div>
+  </div>
+</main>
+
+<!-- ── QR Modal ── -->
+<div class="modal-overlay" id="qr-overlay">
+  <div class="modal">
+    <button class="modal-close" id="qr-close" aria-label="Close">✕</button>
+    <div class="qr-modal-inner">
+      <h2>Scan to Connect</h2>
+      <p>Open the camera app and point it at the QR code</p>
+      <img class="qr-img" id="qr-img" src="" alt="QR Code" width="220" height="220">
+      <div><a class="qr-url" id="qr-url" target="_blank"></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Lightbox Modal ── -->
+<div class="modal-overlay" id="lightbox-overlay">
+  <div class="modal" style="padding:0;background:transparent;border:none;box-shadow:none;">
+    <button class="modal-close" id="lightbox-close" style="top:0.5rem;right:0.5rem;background:rgba(0,0,0,0.6);color:#fff;" aria-label="Close">✕</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</div>
+
+<!-- ── Toast Container ── -->
+<div id="toast-container"></div>
+
+<!-- ── Scripts ── -->
+<script src="/static/js/websocket.js"></script>
+<script src="/static/js/upload.js"></script>
+<script src="/static/js/file-list.js"></script>
+<script src="/static/js/text-share.js"></script>
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+@media (max-width: 640px) {
+  .header { padding: 0 1rem; }
+  .header-info { display: none; }
+
+  .tabs { padding: 0 1rem; }
+  .tab-btn { padding: 0.75rem 1rem; font-size: 0.85rem; }
+
+  .tab-panel { padding: 1rem; }
+
+  .file-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .sort-row { gap: 0.4rem; }
+
+  .text-item { flex-direction: column; }
+  .text-item-actions { flex-direction: row; }
+
+  #toast-container { left: 1rem; right: 1rem; bottom: 1rem; }
+  .toast { max-width: 100%; }
+
+  #lightbox-img { max-width: 95vw; }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .file-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1025px) {
+  .file-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Ensure all interactive elements have at least 44x44 touch target */
+button, [role="button"], select, input[type="file"], .tab-btn {
+  min-height: 44px;
+}

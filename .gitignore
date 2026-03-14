@@ -1,0 +1,13 @@
+uploads/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.env
+dist/
+build/
+server.log
+error.log
+.claude/
+skills/
