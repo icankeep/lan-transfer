@@ -1,10 +1,73 @@
 # ⚡ LAN Transfer
 
-> 基于浏览器的局域网文件传输工具，无需安装任何 App。在桌面机器上启动一次，同局域网内的任意设备（Windows、macOS、iPhone、Android）即可通过浏览器直接访问。
+> **English** | [中文](#中文文档)
+
+Browser-based LAN file & text transfer — no app installation needed. Run it once on your desktop, then any device on the same network (Windows, macOS, iPhone, Android) can connect instantly via browser.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-green)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
+
+## Features
+
+| | |
+|---|---|
+| 📤 **File Transfer** | Drag-and-drop, click to browse, or paste screenshots (Ctrl+V), with real-time progress bar |
+| 📥 **Download** | One-click download; non-ASCII filenames handled via RFC 5987 encoding |
+| 🖼️ **Preview** | Inline image thumbnails with lightbox viewer; PDFs open in the browser natively |
+| 📋 **Text Sharing** | Share clipboard text / URLs across devices with a one-click Copy button |
+| ⚡ **Real-time Sync** | WebSocket-powered — any upload or deletion instantly appears on all connected clients |
+| 📷 **QR Code** | Scan with your phone camera to connect immediately, no typing needed |
+| 📱 **Mobile-ready** | Responsive layout, ≥44px touch targets, tested on iOS Safari |
+| 🖥️ **System Tray** | Windows EXE runs silently in the background with a tray icon |
+| 📦 **Zero Install** | Standalone Windows EXE — no Python or runtime required |
+
+## Quick Start
+
+**Requirements:** Python 3.10+
+
+```bash
+git clone https://github.com/icankeep/lan-transfer.git
+cd lan-transfer
+pip install -r requirements.txt
+python -m server.main
+```
+
+Open `http://localhost:8765`. Your LAN IP and QR code are shown in the header.
+
+### Windows EXE
+
+Download `LanTransfer.exe` from [Releases](../../releases) — double-click to run. A system tray icon appears; right-click to open the browser or quit.
+
+## Configuration
+
+| Variable | Default | Description |
+|---|---|---|
+| `LAN_TRANSFER_PORT` | `8765` | Server port |
+| `LAN_TRANSFER_MAX_SIZE` | `524288000` (500 MB) | Max upload size in bytes |
+
+## API
+
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/api/files/upload` | Upload files (multipart) |
+| `GET` | `/api/files` | List files (`?sort=newest\|oldest\|name\|size`) |
+| `GET` | `/api/files/{id}/download` | Download file |
+| `GET` | `/api/files/{id}/preview` | Inline preview (images & PDFs) |
+| `DELETE` | `/api/files/{id}` | Delete file |
+| `POST` | `/api/text` | Share text snippet |
+| `GET` | `/api/text` | List snippets |
+| `DELETE` | `/api/text/{id}` | Delete snippet |
+| `GET` | `/api/info` | Server IP, port, base64 QR PNG |
+| `WS` | `/ws` | Real-time event stream |
+
+Interactive docs available at `http://localhost:8765/docs` when the server is running.
+
+---
+
+## 中文文档
+
+> 基于浏览器的局域网文件传输工具，无需安装任何 App。在桌面机器上启动一次，同局域网内的任意设备（Windows、macOS、iPhone、Android）即可通过浏览器直接访问。
 
 ---
 
