@@ -204,8 +204,9 @@ dist/LanTransfer.exe
 
 编译特性：
 - `console=False`：无黑色命令行窗口，完全后台运行
-- 运行日志写入 exe 同目录的 `server.log`
-- 错误日志写入 exe 同目录的 `error.log`
+- 运行日志写入系统临时目录 `<tempdir>/lan-transfer/server.log`
+- 错误日志写入系统临时目录 `<tempdir>/lan-transfer/error.log`
+- 上传文件存储在系统临时目录 `<tempdir>/lan-transfer/uploads/`
 - `static/` 目录完整打包进 exe，单文件分发
 
 ---
@@ -276,7 +277,7 @@ Browser (any device)
     │  WebSocket (real-time events)
     ▼
 FastAPI (Python, async)
-    ├── /api/files   ── file_service  ── uploads/{uuid}/filename
+    ├── /api/files   ── file_service  ── <tempdir>/lan-transfer/uploads/{uuid}/filename
     ├── /api/text    ── text_service  ── in-memory store
     ├── /api/info    ── network utils ── LAN IP + QR generation
     ├── /ws          ── broadcast     ── WebSocket fan-out
@@ -288,7 +289,7 @@ FastAPI (Python, async)
 | 技术点 | 实现方式 |
 |--------|----------|
 | **异步 HTTP 服务** | FastAPI + Uvicorn（ASGI），全程异步非阻塞 |
-| **文件存储** | 每个文件独立目录 `uploads/{uuid}/原始文件名`，避免冲突，保留原始名 |
+| **文件存储** | 每个文件独立目录 `<tempdir>/lan-transfer/uploads/{uuid}/原始文件名`，跨平台兼容，避免冲突，保留原始名 |
 | **分块写入** | `aiofiles` 异步 1 MB 分块写入，全程不载入内存，支持大文件 |
 | **实时广播** | `asyncio.Lock` 保护的 WebSocket 连接池，每次变更 fan-out 到所有客户端 |
 | **文字存储** | 带 `asyncio.Lock` 的内存字典，服务运行期间持久，重启清空 |
@@ -311,7 +312,7 @@ FastAPI (Python, async)
 
 ### 打包（PyInstaller）
 
-- `console=False` 隐藏控制台窗口；stdout/stderr 重定向到 `server.log` 文件
+- `console=False` 隐藏控制台窗口；stdout/stderr 重定向到系统临时目录下的 `server.log` 文件
 - `uvicorn.run(app, ...)` 传入 app 对象而非字符串，避免 frozen 环境模块查找失败
 - `log_config=None` 禁用 uvicorn 默认日志格式化器，避免无 TTY 时崩溃
 - `static/` 通过 `--add-data` 打包进 bundle，运行时路径通过 `sys._MEIPASS` 获取
@@ -351,8 +352,16 @@ lan-transfer/
 │       └── websocket.js        # WS 客户端，指数退避重连，visibilitychange 处理
 ├── app_entry.py                # PyInstaller 入口 + pystray 系统托盘
 ├── lan_transfer.spec           # PyInstaller 打包配置
-├── requirements.txt            # Python 依赖
-└── uploads/                    # 运行时文件存储（已 gitignore）
+└── requirements.txt            # Python 依赖
+```
+
+运行时数据存储在系统临时目录 `<tempdir>/lan-transfer/`（跨平台：Windows `%TEMP%`、macOS/Linux `/tmp`）：
+
+```
+<tempdir>/lan-transfer/
+├── uploads/                    # 上传文件存储
+├── server.log                  # 运行日志（PyInstaller 构建）
+└── error.log                   # 错误日志（PyInstaller 构建）
 ```
 
 ---

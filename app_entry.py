@@ -4,15 +4,20 @@ Runs the FastAPI server and (on Windows) shows a system tray icon.
 """
 import os
 import sys
+import tempfile
 import threading
 import webbrowser
+
+# Cross-platform temp directory for logs (Windows / macOS / Linux)
+_APP_TEMP = os.path.join(tempfile.gettempdir(), "lan-transfer")
+os.makedirs(_APP_TEMP, exist_ok=True)
 
 
 def run_server():
     try:
         # When frozen with console=False, stdout/stderr are None — redirect to log file
         if getattr(sys, "frozen", False) and sys.stdout is None:
-            log_path = os.path.join(os.path.dirname(sys.executable), "server.log")
+            log_path = os.path.join(_APP_TEMP, "server.log")
             _log = open(log_path, "w", buffering=1, encoding="utf-8")
             sys.stdout = _log
             sys.stderr = _log
@@ -23,7 +28,7 @@ def run_server():
         uvicorn.run(app, host="0.0.0.0", port=PORT, reload=False, log_config=None)
     except Exception as e:
         import traceback
-        log_path = os.path.join(os.path.dirname(sys.executable if getattr(sys, "frozen", False) else __file__), "error.log")
+        log_path = os.path.join(_APP_TEMP, "error.log")
         with open(log_path, "w") as f:
             traceback.print_exc(file=f)
         raise
